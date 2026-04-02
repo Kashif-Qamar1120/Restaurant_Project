@@ -1,0 +1,71 @@
+<section class="big-deal py-16 bg-gray-900 text-white bg-cover bg-center bg-no-repeat bg-fixed bg-[linear-gradient(rgba(35,43,56,0.9),rgba(35,43,56,0.9)),url('/images/food-table.jpg')]">
+    <div class="container mx-auto px-4 text-center">
+        <h1 class="text-3xl font-bold mb-8">Big Deals of the Week</h1>
+        <div class="flex justify-center mt-[-25px] mb-8">
+            <img src="./icons/hr.svg" alt="">
+        </div>
+
+        <div class="flex justify-center gap-8">
+            <div class="bg-yellow-500 py-4 px-6 rounded-lg">
+                <span id="days" class="block text-4xl font-bold">02</span>
+                <span class="block text-lg mt-2">Days</span>
+            </div>
+            <div class="bg-yellow-500 py-4 px-6 rounded-lg">
+                <span id="hours" class="block text-4xl font-bold">24</span>
+                <span class="block text-lg mt-2">Hours</span>
+            </div>
+            <div class="bg-yellow-500 py-4 px-6 rounded-lg">
+                <span id="minutes" class="block text-4xl font-bold">55</span>
+                <span class="block text-lg mt-2">Minutes</span>
+            </div>
+            <div class="bg-yellow-500 py-4 px-6 rounded-lg">
+                <span id="seconds" class="block text-4xl font-bold">58</span>
+                <span class="block text-lg mt-2">Seconds</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+<script>
+    // Function to get the next Monday
+    function getNextMonday() {
+        const now = new Date();
+        const dayOfWeek = now.getDay(); // Sunday is 0, Monday is 1, ..., Saturday is 6
+        const daysUntilNextMonday = (8 - dayOfWeek) % 7;
+        const nextMonday = new Date(now);
+        nextMonday.setDate(now.getDate() + daysUntilNextMonday);
+        nextMonday.setHours(0, 0, 0, 0); // Set time to midnight (start of Monday)
+        return nextMonday;
+    }
+
+    // Function to update the countdown
+    function updateCountdown() {
+        const now = new Date();
+        const nextMonday = getNextMonday();
+        const timeDifference = nextMonday - now; // Time in milliseconds
+
+        // Calculate the time components
+        const days = Math.floor(timeDifference / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((timeDifference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((timeDifference % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((timeDifference % (1000 * 60)) / 1000);
+
+        // Update the HTML content
+        document.getElementById('days').textContent = days < 10 ? `0${days}` : days;
+        document.getElementById('hours').textContent = hours < 10 ? `0${hours}` : hours;
+        document.getElementById('minutes').textContent = minutes < 10 ? `0${minutes}` : minutes;
+        document.getElementById('seconds').textContent = seconds < 10 ? `0${seconds}` : seconds;
+
+        // Check if the time difference is zero, and reset the timer if needed
+        if (timeDifference < 0) {
+            clearInterval(timerInterval);
+            // Restart the countdown for the next Monday
+            setInterval(updateCountdown, 1000);
+        }
+    }
+
+    // Initialize the countdown and update every second
+    const timerInterval = setInterval(updateCountdown, 1000);
+</script>

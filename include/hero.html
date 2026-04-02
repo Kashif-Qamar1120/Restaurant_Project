@@ -1,0 +1,58 @@
+<header class="hero bg-white py-8 bg-[url('./images/hero.png')]">
+    <div class="container mx-auto flex items-center">
+        <div class="w-1/2 space-y-4 ml-12">
+            <div class="welcome flex items-center space-x-3">
+                <span class="text-lg font-medium text-gray-700">Welcome to</span>
+                <img src="./images/k-logo-removebg-preview.png" alt="Logo" class="h-20">
+            </div>
+            <h1 class="text-4xl md:text-5xl font-bold ">
+                Savor the <span class="text-yellow-500">World's Finest </span>Recipes
+            </h1>
+            
+            
+            <p class="text-gray-700 text-md">
+                Explore a world of flavors with our handpicked recipes. From traditional classics to modern fusion dishes, we bring you the best recipes crafted by top chefs, designed to satisfy every craving. 
+            </p>
+            
+            <div class="mt-6 flex space-x-4">
+                <button class="btn bg-yellow-500 text-white px-6 py-2 rounded-lg hover:bg-yellow-600"><a href="./pages/productspage.php">Menu</a></button>
+                <button class="btn bg-gray-800 text-white px-6 py-2 rounded-lg hover:bg-gray-900"><a href="./pages/booktable.php">Book a Table</a></button>
+            </div>
+        </div>
+
+        <div class="w-1/2">
+            <!-- Slider container for images -->
+            <div class="splide" id="hero-image-slider">
+                <div class="splide__track">
+                    <ul class="splide__list">
+                        <li class="splide__slide">
+                            <img src="./images/menu/menu-item-1.png" alt="Strawberries Image" class="w-full h-auto">
+                        </li>
+                        <li class="splide__slide">
+                            <img src="./images/menu/menu-item-2.png" alt="Second Dish Image" class="w-full h-auto">
+                        </li>
+                        <li class="splide__slide">
+                            <img src="./images/menu/menu-item-3.png" alt="Third Dish Image" class="w-full h-auto">
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+<!-- Add Splide JS -->
+<script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@3.6.9/dist/js/splide.min.js"></script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        new Splide('#hero-image-slider', {
+            type   : 'loop',
+            perPage: 1,
+            autoplay: true,
+            interval: 2000,  // Auto-move every 2 seconds
+            pauseOnHover: true,
+            pagination: false,
+            arrows: false,
+        }).mount();
+    });
+</script>
